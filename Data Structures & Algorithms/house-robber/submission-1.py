@@ -1,0 +1,12 @@
+class Solution:
+    def rob(self, nums):
+        prev2 = 0
+        prev1 = 0
+
+        for x in nums:
+            current = max(prev1, prev2 + x)
+
+            prev2 = prev1
+            prev1 = current
+
+        return prev1
